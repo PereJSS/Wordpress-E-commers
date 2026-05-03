@@ -1,0 +1,430 @@
+/*
+ * B-World Page Styles
+ * Estiliza las páginas creadas por mu-plugin para que encajen con el
+ * diseño del kit Elementor del sitio.
+ *
+ * Estructura real del DOM (Hello Elementor + sin Elementor data):
+ *   body.{slug}  (ej: body.nosotros, body.servicios…)
+ *   └── main > article > div.page-header > h1.entry-title
+ *                      > div.page-content > [HTML del contenido]
+ *
+ * Kit colors (post-6.css):
+ *   Primary  : #937DC2  (violeta)
+ *   Secondary: #C689C6  (rosa/lavanda)
+ *   Accent   : #964FE7  (violeta brillante)
+ *   Text     : #4D4C4C
+ *   BG warm  : #F2EFEC
+ *   Font     : Inter
+ */
+
+/* ─── Variables ────────────────────────────────────────────────────── */
+:root {
+  --bw-primary   : #937DC2;
+  --bw-secondary : #C689C6;
+  --bw-accent    : #964FE7;
+  --bw-text      : #4D4C4C;
+  --bw-light     : #F5F0FC;
+  --bw-warm      : #F2EFEC;
+  --bw-white     : #FFFFFF;
+  --bw-font      : "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bw-radius    : 12px;
+  --bw-shadow    : 0 4px 20px rgba(147, 125, 194, 0.12);
+  --bw-max-w     : 1140px;
+}
+
+/* ─── Selectores de página: usa el slug como clase del body ─────────── */
+/* Páginas afectadas: nosotros, servicios, contacto,
+   politica-de-privacidad, terminos-y-condiciones               */
+
+/* ─── OCULTAR entry-title duplicado (ya está en .page-content > h1) ── */
+.nosotros   .page-header,
+.servicios  .page-header,
+.contacto   .page-header,
+.politica-de-privacidad .page-header,
+.terminos-y-condiciones .page-header {
+  display: none;
+}
+
+/* ─── WRAPPER PRINCIPAL ─────────────────────────────────────────────── */
+.nosotros   .page-content,
+.servicios  .page-content,
+.contacto   .page-content,
+.politica-de-privacidad .page-content,
+.terminos-y-condiciones .page-content {
+  font-family : var(--bw-font);
+  color       : var(--bw-text);
+  font-size   : 16px;
+  line-height : 1.85;
+  max-width   : var(--bw-max-w);
+  margin      : 0 auto;
+  padding     : 60px 5% 80px;
+}
+
+/* ─── H1 ─ TÍTULO PRINCIPAL ─────────────────────────────────────────── */
+.nosotros   .page-content h1,
+.servicios  .page-content h1,
+.contacto   .page-content h1,
+.politica-de-privacidad .page-content h1,
+.terminos-y-condiciones .page-content h1 {
+  font-family             : var(--bw-font);
+  font-size               : clamp(2rem, 5vw, 3rem);
+  font-weight             : 700;
+  background              : linear-gradient(135deg, var(--bw-primary) 0%, var(--bw-secondary) 100%);
+  -webkit-background-clip : text;
+  -webkit-text-fill-color : transparent;
+  background-clip         : text;
+  line-height             : 1.2;
+  margin-bottom           : 2rem;
+  padding-bottom          : 1.25rem;
+  border-bottom           : 3px solid var(--bw-light);
+}
+
+/* ─── H2 ─ SECCIONES ────────────────────────────────────────────────── */
+.nosotros   .page-content h2,
+.servicios  .page-content h2,
+.contacto   .page-content h2,
+.politica-de-privacidad .page-content h2,
+.terminos-y-condiciones .page-content h2 {
+  font-family   : var(--bw-font);
+  font-size     : clamp(1.2rem, 3vw, 1.6rem);
+  font-weight   : 600;
+  color         : var(--bw-primary);
+  margin-top    : 3rem;
+  margin-bottom : 0.75rem;
+  padding-left  : 14px;
+  border-left   : 4px solid var(--bw-accent);
+  line-height   : 1.3;
+}
+
+/* ─── H3 ────────────────────────────────────────────────────────────── */
+.nosotros   .page-content h3,
+.servicios  .page-content h3,
+.contacto   .page-content h3,
+.politica-de-privacidad .page-content h3,
+.terminos-y-condiciones .page-content h3 {
+  font-family   : var(--bw-font);
+  font-size     : 1.1rem;
+  font-weight   : 600;
+  color         : var(--bw-secondary);
+  margin-top    : 1.5rem;
+  margin-bottom : 0.4rem;
+}
+
+/* ─── PÁRRAFOS ──────────────────────────────────────────────────────── */
+.nosotros   .page-content p,
+.servicios  .page-content p,
+.contacto   .page-content p,
+.politica-de-privacidad .page-content p,
+.terminos-y-condiciones .page-content p {
+  color         : var(--bw-text);
+  margin-bottom : 1.2rem;
+}
+
+/* ─── LISTAS ─────────────────────────────────────────────────────────── */
+.nosotros   .page-content ul,
+.servicios  .page-content ul,
+.contacto   .page-content ul,
+.politica-de-privacidad .page-content ul,
+.terminos-y-condiciones .page-content ul {
+  list-style    : none;
+  padding-left  : 0;
+  margin-bottom : 1.5rem;
+}
+
+.nosotros   .page-content ul li,
+.servicios  .page-content ul li,
+.contacto   .page-content ul li,
+.politica-de-privacidad .page-content ul li,
+.terminos-y-condiciones .page-content ul li {
+  position    : relative;
+  padding     : 0.45rem 0 0.45rem 1.6rem;
+  color       : var(--bw-text);
+}
+
+.nosotros   .page-content ul li::before,
+.servicios  .page-content ul li::before,
+.contacto   .page-content ul li::before,
+.politica-de-privacidad .page-content ul li::before,
+.terminos-y-condiciones .page-content ul li::before {
+  content       : '';
+  position      : absolute;
+  left          : 0;
+  top           : 50%;
+  transform     : translateY(-50%);
+  width         : 8px;
+  height        : 8px;
+  background    : var(--bw-primary);
+  border-radius : 50%;
+}
+
+/* ─── STRONG ─────────────────────────────────────────────────────────── */
+.nosotros   .page-content strong,
+.servicios  .page-content strong,
+.contacto   .page-content strong,
+.politica-de-privacidad .page-content strong,
+.terminos-y-condiciones .page-content strong {
+  color       : #2d2d2d;
+  font-weight : 600;
+}
+
+/* ─── ENLACES ────────────────────────────────────────────────────────── */
+.nosotros   .page-content a,
+.servicios  .page-content a,
+.contacto   .page-content a,
+.politica-de-privacidad .page-content a,
+.terminos-y-condiciones .page-content a {
+  color           : var(--bw-primary);
+  text-decoration : none;
+  border-bottom   : 1px solid transparent;
+  transition      : color 0.2s, border-color 0.2s;
+}
+
+.nosotros   .page-content a:hover,
+.servicios  .page-content a:hover,
+.contacto   .page-content a:hover,
+.politica-de-privacidad .page-content a:hover,
+.terminos-y-condiciones .page-content a:hover {
+  color               : var(--bw-accent);
+  border-bottom-color : var(--bw-accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PÁGINA: SERVICIOS  ─  Cada servicio como tarjeta
+   ═══════════════════════════════════════════════════════════════════ */
+
+.servicios .page-content h2 {
+  background    : var(--bw-light);
+  border-left   : none;
+  padding       : 1.1rem 1.5rem;
+  border-radius : var(--bw-radius) var(--bw-radius) 0 0;
+  margin-top    : 2rem;
+  margin-bottom : 0;
+  color         : var(--bw-primary);
+}
+
+.servicios .page-content h2 + p {
+  background    : var(--bw-white);
+  border        : 1px solid #e8dff7;
+  border-top    : none;
+  border-radius : 0 0 var(--bw-radius) var(--bw-radius);
+  padding       : 1.1rem 1.5rem;
+  margin-top    : 0;
+  margin-bottom : 0.25rem;
+  box-shadow    : var(--bw-shadow);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PÁGINA: NOSOTROS  ─  Misión/Visión como citas destacadas
+   ═══════════════════════════════════════════════════════════════════ */
+
+.nosotros .page-content h2 + p {
+  background    : var(--bw-light);
+  border-radius : var(--bw-radius);
+  padding       : 1.1rem 1.5rem;
+  margin-top    : 0.5rem;
+  margin-bottom : 1.5rem;
+  font-style    : italic;
+  font-size     : 1.05rem;
+  border-left   : 4px solid var(--bw-secondary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PÁGINA: PRIVACIDAD & TÉRMINOS  ─  H2 con línea inferior
+   ═══════════════════════════════════════════════════════════════════ */
+
+.politica-de-privacidad .page-content h2,
+.terminos-y-condiciones .page-content h2 {
+  border-left     : none;
+  padding-left    : 0;
+  border-bottom   : 2px solid var(--bw-light);
+  padding-bottom  : 0.5rem;
+  color           : var(--bw-primary);
+}
+
+.politica-de-privacidad .page-content p em,
+.terminos-y-condiciones .page-content p em {
+  font-size : 0.85rem;
+  color     : #999;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PÁGINA: CONTACTO
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Columnas del layout inline (flex) */
+.contacto .page-content > div {
+  gap : 3rem !important;
+}
+
+.contacto .page-content > div > div {
+  background    : var(--bw-light);
+  padding       : 2rem;
+  border-radius : 16px;
+  box-shadow    : var(--bw-shadow);
+  min-width     : 260px;
+}
+
+.contacto .page-content iframe {
+  border-radius : var(--bw-radius);
+  box-shadow    : var(--bw-shadow);
+  margin-top    : 0.5rem;
+}
+
+/* ─── Contact Form 7 ─────────────────────────────────────────────── */
+.contacto .wpcf7-form br { display: none; }
+
+.contacto .wpcf7-form label {
+  font-family   : var(--bw-font);
+  color         : var(--bw-text);
+  font-size     : 0.88rem;
+  font-weight   : 500;
+  display       : block;
+  margin-bottom : 1rem;
+}
+
+.contacto .wpcf7-form input[type="text"],
+.contacto .wpcf7-form input[type="email"],
+.contacto .wpcf7-form textarea {
+  display       : block;
+  width         : 100%;
+  padding       : 0.7rem 1rem;
+  margin-top    : 0.25rem;
+  border        : 1.5px solid #ddd5f0;
+  border-radius : 8px;
+  font-family   : var(--bw-font);
+  font-size     : 0.95rem;
+  color         : var(--bw-text);
+  background    : #fff;
+  box-sizing    : border-box;
+  transition    : border-color 0.2s, box-shadow 0.2s;
+}
+
+.contacto .wpcf7-form input[type="text"]:focus,
+.contacto .wpcf7-form input[type="email"]:focus,
+.contacto .wpcf7-form textarea:focus {
+  outline      : none;
+  border-color : var(--bw-primary);
+  box-shadow   : 0 0 0 3px rgba(147, 125, 194, 0.18);
+}
+
+.contacto .wpcf7-form textarea { resize: vertical; min-height: 120px; }
+
+.contacto .wpcf7-form input[type="submit"] {
+  background    : linear-gradient(135deg, var(--bw-primary) 0%, var(--bw-accent) 100%);
+  color         : #fff;
+  border        : none;
+  padding       : 0.8rem 2.5rem;
+  border-radius : 50px;
+  font-family   : var(--bw-font);
+  font-size     : 1rem;
+  font-weight   : 600;
+  cursor        : pointer;
+  margin-top    : 1rem;
+  transition    : opacity 0.2s, transform 0.15s;
+}
+
+.contacto .wpcf7-form input[type="submit"]:hover {
+  opacity   : 0.88;
+  transform : translateY(-2px);
+}
+
+.contacto .wpcf7-response-output {
+  margin-top    : 1rem;
+  padding       : 0.75rem 1.25rem;
+  border-radius : 8px;
+  font-size     : 0.9rem;
+  border        : none !important;
+}
+
+.contacto .wpcf7-mail-sent-ok    { background: #eaf7ed; color: #2d7a3a; }
+.contacto .wpcf7-validation-errors,
+.contacto .wpcf7-spam-blocked    { background: #fff0f0; color: #c0392b; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOG  ─  Listado de entradas
+   ═══════════════════════════════════════════════════════════════════ */
+
+.blog .page-header { display: none; }
+
+/* Tarjeta individual de post */
+.blog article.post {
+  background    : var(--bw-white);
+  border        : 1px solid #ece5f7;
+  border-radius : var(--bw-radius);
+  padding       : 2rem;
+  margin-bottom : 2rem;
+  box-shadow    : var(--bw-shadow);
+  transition    : box-shadow 0.2s, transform 0.2s;
+}
+
+.blog article.post:hover {
+  box-shadow : 0 8px 32px rgba(147, 125, 194, 0.2);
+  transform  : translateY(-2px);
+}
+
+.blog article.post .entry-title a {
+  color           : var(--bw-primary);
+  text-decoration : none;
+  font-family     : var(--bw-font);
+  font-weight     : 700;
+  font-size       : 1.4rem;
+  line-height     : 1.3;
+  transition      : color 0.2s;
+}
+
+.blog article.post .entry-title a:hover { color: var(--bw-accent); }
+
+.blog .entry-meta { color: #999; font-size: 0.85rem; margin-bottom: 0.75rem; }
+.blog .entry-meta a { color: var(--bw-secondary); }
+
+.blog .entry-summary p,
+.blog .entry-content p {
+  color       : var(--bw-text);
+  font-size   : 0.97rem;
+  line-height : 1.75;
+}
+
+.blog .more-link, .blog .read-more {
+  display         : inline-block;
+  margin-top      : 0.75rem;
+  padding         : 0.5rem 1.5rem;
+  background      : linear-gradient(135deg, var(--bw-primary) 0%, var(--bw-accent) 100%);
+  color           : #fff !important;
+  border-radius   : 50px;
+  font-size       : 0.875rem;
+  font-weight     : 600;
+  text-decoration : none;
+  transition      : opacity 0.2s;
+}
+
+.blog .more-link:hover { opacity: 0.85; }
+
+.blog .cat-links a, .blog .tags-links a {
+  color           : var(--bw-primary);
+  font-size       : 0.8rem;
+  background      : var(--bw-light);
+  padding         : 0.2rem 0.7rem;
+  border-radius   : 50px;
+  margin-right    : 0.25rem;
+  text-decoration : none;
+  transition      : background 0.2s;
+}
+
+.blog .cat-links a:hover, .blog .tags-links a:hover { background: #e4d7f7; }
+
+/* ─── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .nosotros   .page-content,
+  .servicios  .page-content,
+  .contacto   .page-content,
+  .politica-de-privacidad .page-content,
+  .terminos-y-condiciones .page-content {
+    padding: 40px 5% 60px;
+  }
+
+  .contacto .page-content > div {
+    flex-direction : column !important;
+  }
+
+  .contacto .page-content > div > div { min-width: 100%; }
+}
