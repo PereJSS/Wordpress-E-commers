@@ -412,15 +412,229 @@
 
 .blog .cat-links a:hover, .blog .tags-links a:hover { background: #e4d7f7; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   ENTRADA DE BLOG  ─  Vista detalle (single-post)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* — Título del post — */
+.single-post .page-header {
+  max-width     : var(--bw-max-w);
+  margin        : 0 auto;
+  padding       : 3rem 5% 1.5rem;
+}
+
+.single-post .page-header h1.entry-title {
+  display                 : block; /* override elementor kit display:none */
+  font-family             : var(--bw-font);
+  font-size               : clamp(1.8rem, 4vw, 2.6rem);
+  font-weight             : 700;
+  background              : linear-gradient(135deg, var(--bw-primary) 0%, var(--bw-secondary) 100%);
+  -webkit-background-clip : text;
+  -webkit-text-fill-color : transparent;
+  background-clip         : text;
+  line-height             : 1.2;
+  padding-bottom          : 1rem;
+  border-bottom           : 3px solid var(--bw-light);
+  margin-bottom           : 0;
+}
+
+/* — Cuerpo del post — */
+.single-post .page-content {
+  font-family : var(--bw-font);
+  color       : var(--bw-text);
+  font-size   : 16px;
+  line-height : 1.85;
+  max-width   : var(--bw-max-w);
+  margin      : 0 auto;
+  padding     : 2rem 5% 3rem;
+}
+
+.single-post .page-content h2 {
+  font-family   : var(--bw-font);
+  font-size     : clamp(1.15rem, 2.5vw, 1.5rem);
+  font-weight   : 600;
+  color         : var(--bw-primary);
+  margin-top    : 2.5rem;
+  margin-bottom : 0.75rem;
+  padding-left  : 14px;
+  border-left   : 4px solid var(--bw-accent);
+  line-height   : 1.3;
+}
+
+.single-post .page-content h3 {
+  font-family   : var(--bw-font);
+  font-size     : 1.1rem;
+  font-weight   : 600;
+  color         : var(--bw-secondary);
+  margin-top    : 1.5rem;
+  margin-bottom : 0.4rem;
+}
+
+.single-post .page-content p {
+  color         : var(--bw-text);
+  margin-bottom : 1.2rem;
+}
+
+.single-post .page-content ul {
+  list-style    : none;
+  padding-left  : 0;
+  margin-bottom : 1.5rem;
+}
+
+.single-post .page-content ul li {
+  position : relative;
+  padding  : 0.45rem 0 0.45rem 1.6rem;
+  color    : var(--bw-text);
+}
+
+.single-post .page-content ul li::before {
+  content       : '';
+  position      : absolute;
+  left          : 0;
+  top           : 50%;
+  transform     : translateY(-50%);
+  width         : 8px;
+  height        : 8px;
+  background    : var(--bw-primary);
+  border-radius : 50%;
+}
+
+.single-post .page-content blockquote {
+  background    : var(--bw-light);
+  border-left   : 4px solid var(--bw-secondary);
+  border-radius : 0 var(--bw-radius) var(--bw-radius) 0;
+  padding       : 1.2rem 1.5rem;
+  margin        : 1.5rem 0;
+  font-style    : italic;
+  color         : var(--bw-text);
+}
+
+.single-post .page-content a {
+  color           : var(--bw-primary);
+  text-decoration : none;
+  border-bottom   : 1px solid transparent;
+  transition      : color 0.2s, border-color 0.2s;
+}
+
+.single-post .page-content a:hover {
+  color               : var(--bw-accent);
+  border-bottom-color : var(--bw-accent);
+}
+
+/* — Etiquetas — */
+.single-post .page-content .post-tags {
+  margin-top  : 2rem;
+  padding-top : 1rem;
+  border-top  : 1px solid var(--bw-light);
+  font-size   : 0.875rem;
+  color       : #999;
+}
+
+.single-post .page-content .post-tags a {
+  display         : inline-block;
+  padding         : 0.2rem 0.8rem;
+  background      : var(--bw-light);
+  color           : var(--bw-primary);
+  border-radius   : 50px;
+  font-size       : 0.8rem;
+  font-weight     : 500;
+  margin          : 0.15rem;
+  border-bottom   : none;
+  text-decoration : none;
+  transition      : background 0.2s, color 0.2s;
+}
+
+.single-post .page-content .post-tags a:hover {
+  background : var(--bw-primary);
+  color      : #fff;
+}
+
+/* — Sección de comentarios — */
+.single-post .comments-area {
+  max-width   : var(--bw-max-w);
+  margin      : 0 auto;
+  padding     : 2rem 5% 4rem;
+  border-top  : 2px solid var(--bw-light);
+  font-family : var(--bw-font);
+}
+
+.single-post .comments-area h2 {
+  font-size     : 1.3rem;
+  font-weight   : 700;
+  color         : var(--bw-primary);
+  margin-bottom : 1.5rem;
+}
+
+.single-post .comment-form p { margin-bottom: 1rem; }
+
+.single-post .comment-form label {
+  font-family   : var(--bw-font);
+  color         : var(--bw-text);
+  font-size     : 0.88rem;
+  font-weight   : 500;
+  display       : block;
+  margin-bottom : 0.25rem;
+}
+
+.single-post .comment-form input[type="text"],
+.single-post .comment-form input[type="email"],
+.single-post .comment-form input[type="url"],
+.single-post .comment-form textarea {
+  display      : block;
+  width        : 100%;
+  padding      : 0.7rem 1rem;
+  border       : 1.5px solid #ddd5f0;
+  border-radius: 8px;
+  font-family  : var(--bw-font);
+  font-size    : 0.95rem;
+  color        : var(--bw-text);
+  background   : #fff;
+  box-sizing   : border-box;
+  transition   : border-color 0.2s, box-shadow 0.2s;
+}
+
+.single-post .comment-form input[type="text"]:focus,
+.single-post .comment-form input[type="email"]:focus,
+.single-post .comment-form textarea:focus {
+  outline      : none;
+  border-color : var(--bw-primary);
+  box-shadow   : 0 0 0 3px rgba(147, 125, 194, 0.18);
+}
+
+.single-post .comment-form textarea { resize: vertical; min-height: 120px; }
+
+.single-post .comment-form input[type="submit"] {
+  background    : linear-gradient(135deg, var(--bw-primary) 0%, var(--bw-accent) 100%);
+  color         : #fff;
+  border        : none;
+  padding       : 0.8rem 2.5rem;
+  border-radius : 50px;
+  font-family   : var(--bw-font);
+  font-size     : 1rem;
+  font-weight   : 600;
+  cursor        : pointer;
+  margin-top    : 0.5rem;
+  transition    : opacity 0.2s, transform 0.15s;
+}
+
+.single-post .comment-form input[type="submit"]:hover {
+  opacity   : 0.88;
+  transform : translateY(-2px);
+}
+
 /* ─── Responsive ────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .nosotros   .page-content,
   .servicios  .page-content,
   .contacto   .page-content,
   .politica-de-privacidad .page-content,
-  .terminos-y-condiciones .page-content {
+  .terminos-y-condiciones .page-content,
+  .single-post .page-content {
     padding: 40px 5% 60px;
   }
+
+  .single-post .page-header { padding: 2rem 5% 1rem; }
+  .single-post .comments-area { padding: 1.5rem 5% 3rem; }
 
   .contacto .page-content > div {
     flex-direction : column !important;

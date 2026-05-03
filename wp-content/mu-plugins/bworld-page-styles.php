@@ -2,7 +2,7 @@
 /**
  * Plugin Name: B-World Page Styles
  * Description: Aplica los estilos de marca (colores, tipografía Elementor Kit) a las páginas generadas por mu-plugin.
- * Version: 1.1
+ * Version: 1.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -11,7 +11,7 @@ $bworld_page_slugs = [ 'nosotros', 'servicios', 'contacto', 'politica-de-privaci
 
 /* Encola la hoja de estilos en las páginas afectadas */
 add_action( 'wp_enqueue_scripts', function () use ( $bworld_page_slugs ) {
-    if ( ! is_page() && ! is_home() ) return;
+    if ( ! is_page() && ! is_home() && ! is_singular( 'post' ) ) return;
 
     $post = get_queried_object();
     if ( is_page() && ( ! $post || ! in_array( $post->post_name, $bworld_page_slugs, true ) ) ) return;
@@ -20,7 +20,7 @@ add_action( 'wp_enqueue_scripts', function () use ( $bworld_page_slugs ) {
         'bworld-page-styles',
         content_url( 'mu-plugins/bworld-page-styles.css' ),
         [],
-        '1.5'
+        '1.6'
     );
     wp_enqueue_style( 'bworld-page-styles' );
 } );
