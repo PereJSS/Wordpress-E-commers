@@ -1,0 +1,92 @@
+# ============================================================
+# WordPress .gitignore
+# ============================================================
+
+# Archivos sensibles de configuración
+wp-config.php
+
+# Núcleo de WordPress (se instala por separado en producción)
+/wp-admin/
+/wp-includes/
+
+# Archivos raíz de WordPress
+/index.php
+/license.txt
+/readme.html
+/wp-activate.php
+/wp-blog-header.php
+/wp-comments-post.php
+/wp-config-sample.php
+/wp-cron.php
+/wp-links-opml.php
+/wp-load.php
+/wp-login.php
+/wp-mail.php
+/wp-settings.php
+/wp-signup.php
+/wp-trackback.php
+/xmlrpc.php
+
+# Uploads (media del sitio)
+wp-content/uploads/
+
+# Caché
+wp-content/cache/
+wp-content/advanced-cache.php
+wp-content/object-cache.php
+wp-content/wp-cache-config.php
+
+# Backups
+wp-content/ai1wm-backups/
+wp-content/backup-db/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+
+# Importaciones/exportaciones temporales
+wp-content/webtoffee_import/
+
+# Jetpack WAF (auto-generado)
+wp-content/jetpack-waf/
+
+# Plugins de terceros (se instalan vía Composer o manualmente)
+# Descomenta si no quieres versionar los plugins
+# wp-content/plugins/
+
+# Temas por defecto de WordPress
+wp-content/themes/twentytwentytwo/
+wp-content/themes/twentytwentythree/
+wp-content/themes/twentytwentyfour/
+wp-content/themes/twentytwentyfive/
+
+# Idiomas (se descargan automáticamente)
+wp-content/languages/
+
+# Dependencias de Node.js
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# Dependencias de PHP (Composer)
+vendor/
+
+# Entornos locales (Local by Flywheel, XAMPP, etc.)
+.env
+.env.local
+local-xdebuginfo.php
+.wp-env.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores de código
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+error_log

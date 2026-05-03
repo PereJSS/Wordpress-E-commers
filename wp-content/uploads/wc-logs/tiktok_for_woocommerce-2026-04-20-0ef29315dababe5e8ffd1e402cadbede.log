@@ -1,0 +1,64 @@
+2026-04-20T08:44:36+00:00 DEBUG Tt4b_Pixel_Class::inject_view_content_event: hit ViewContent
+2026-04-20T08:44:36+00:00 DEBUG Tt4b_Pixel_Class::inject_view_content_event: Missing option "access_token"
+2026-04-20T08:50:55+00:00 DEBUG POST: https://business-api.tiktok.com/tbp/v2.0/business_profile/disconnect?external_data=
+
+{"business_platform":"WOO_COMMERCE","external_business_id":"tt4b_woocommerce_69e115ec650ff"}
+ ajax: no
+2026-04-20T08:50:55+00:00 DEBUG Tt4b_Mapi_Class::tbp_post: Response: 
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 95
+X-Api-Deprecation-Info: API for Business Version 1.3 is now live. To avoid disruption to your business, we recommend you migrate all calls to v1.3 as soon as possible. Please visit our migration guide for more details: https://ads.tiktok.com/marketing_api/docs?id=1740029169927169
+X-Domain-Change-Info: We have moved to the new domain business-api.tiktok.com for API services after the Platform Upgrade on 09/30/2021. Please update all of your requests with the new domain if you haven't done so already. For more information, please visit https://ads.tiktok.com/marketing_api/docs?rid=esb88xalm6m&id=1709207085043713
+X-Tt-Logid: 202604201650552C02636896EE14367FA3
+Access-Control-Expose-Headers: x-tt-traceflag,x-tt-logid
+x-tt-trace-host: 01af83586448280d1f45ea5f13ead7cf619bad09a52040d7808558452159553ee96c9231eeaea0be9e32549efda6cce44b280fb9a2948591bc28b77945e8bfa71779a5a58c66ea8d5e65ddc028dd2fb239baa7186747c263a59f287f1dc1ae4f08497afde379c11ea18c7e86fd8f70fc6c
+x-tt-trace-id: 00-2604201650552C02636896EE14367FA3-1DC7E17A314C5977-00
+Server: TLB
+X-Origin-Response-Time: 11,2.18.24.17
+X-Akamai-Request-ID: fb41d6da.9a604093
+Expires: Mon, 20 Apr 2026 08:50:55 GMT
+Cache-Control: max-age=0, no-cache, no-store
+Pragma: no-cache
+Date: Mon, 20 Apr 2026 08:50:55 GMT
+X-Cache: TCP_MISS from a184-25-100-138.deploy.akamaitechnologies.com (AkamaiGHost/22.5.0-aaef44c942a33f2d231f7120051a5b09) (-)
+Connection: close
+X-Cache-Remote: TCP_MISS from a2-18-24-17.deploy.akamaitechnologies.com (AkamaiGHost/22.5.0-aaef44c942a33f2d231f7120051a5b09) (-)
+x-tt-trace-tag: id=16;cdn-cache=miss;type=dyn
+Server-Timing: cdn-cache; desc=MISS, edge; dur=147, origin; dur=9
+Server-Timing: inner; dur=7
+X-Parent-Response-Time: 153,184.25.100.138
+
+{"code":40001,"message":"Permission denied.","request_id":"202604201650552C02636896EE14367FA3"}
+
+2026-04-20T08:50:55+00:00 DEBUG POST: https://business-api.tiktok.com/tbp/v2.0/shop/connection/disconnect?external_data=
+
+--- EMPTY STRING ---
+ ajax: no
+2026-04-20T08:50:56+00:00 DEBUG Tt4b_Mapi_Class::tts_shop_disconnect: Response: 
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 95
+X-Api-Deprecation-Info: API for Business Version 1.3 is now live. To avoid disruption to your business, we recommend you migrate all calls to v1.3 as soon as possible. Please visit our migration guide for more details: https://ads.tiktok.com/marketing_api/docs?id=1740029169927169
+X-Domain-Change-Info: We have moved to the new domain business-api.tiktok.com for API services after the Platform Upgrade on 09/30/2021. Please update all of your requests with the new domain if you haven't done so already. For more information, please visit https://ads.tiktok.com/marketing_api/docs?rid=esb88xalm6m&id=1709207085043713
+X-Tt-Logid: 20260420165055E9C8EBEE90E3344609A8
+Access-Control-Expose-Headers: x-tt-traceflag,x-tt-logid
+Server-Timing: inner; dur=7
+x-tt-trace-host: 01af83586448280d1f45ea5f13ead7cf613ed7bd6684ebdbbcc5c67fd5269d2e616d41b356a15f72b5f025b20e0c618ba5df0901f5fd3a58c0c9d02f0b1600ed2b9f8b29f6185da711ca92a918bb66cf4aec2cf21de414fc664b4aba7de108df5c
+x-tt-trace-id: 00-260420165055E9C8EBEE90E3344609A8-260952696CA22E7E-00
+Server: TLB
+Expires: Mon, 20 Apr 2026 08:50:56 GMT
+Cache-Control: max-age=0, no-cache, no-store
+Pragma: no-cache
+Date: Mon, 20 Apr 2026 08:50:56 GMT
+X-Cache: TCP_MISS from a184-25-100-132.deploy.akamaitechnologies.com (AkamaiGHost/22.5.0-aaef44c942a33f2d231f7120051a5b09) (-)
+Connection: close
+x-tt-trace-tag: id=16;cdn-cache=miss;type=dyn
+Server-Timing: cdn-cache; desc=MISS, edge; dur=3, origin; dur=147
+X-Origin-Response-Time: 148,184.25.100.132
+X-Akamai-Request-ID: a1185b15
+
+{"code":40001,"message":"Permission denied.","request_id":"20260420165055E9C8EBEE90E3344609A8"}
+
